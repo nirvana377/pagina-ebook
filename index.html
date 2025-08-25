@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Nutricional - Pérdida de Peso Saludable en 21 Días</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e53e3e;
+        }
+
+        .nav-button {
+            background: #e53e3e;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #fff700, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .benefits-list li {
+            padding: 10px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            color: white;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(34, 197, 94, 0.4);
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .ebook-cover {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            background: linear-gradient(145deg, #4ade80, #22c55e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            height: 500px;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 80px 20px;
+            background: #f8fafc;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #1a202c;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #718096;
+            margin-bottom: 50px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .problem-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #1a202c;
+        }
+
+        .problem-card p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Solution Section */
+        .solution-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .solution-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .solution-number {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .solution-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #1a202c;
+        }
+
+        .solution-card p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .study-reference {
+            font-size: 0.9rem;
+            color: #718096;
+            font-style: italic;
+        }
+
+        /* Social Media Section */
+        .social-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .social-card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .social-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .social-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .social-card p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .social-button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 15px 30px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 80px 20px;
+            background: #f8fafc;
+        }
+
+        .bonus-list {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+
+        .bonus-list h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #1a202c;
+        }
+
+        .bonus-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .bonus-item:last-child {
+            border-bottom: none;
+        }
+
+        .bonus-item::before {
+            content: '✓';
+            color: #4ade80;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Testimonial Section */
+        .testimonial-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .testimonial-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #4a5568;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #1a202c;
+            font-size: 1.1rem;
+        }
+
+        /* Guarantee Section */
+        .guarantee-section {
+            padding: 80px 20px;
+            background: #f0fff4;
+            text-align: center;
+        }
+
+        .guarantee-badge {
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 15px 35px rgba(34, 197, 94, 0.3);
+        }
+
+        .guarantee-text {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #374151;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a202c, #2d3748);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #e53e3e, #c53030);
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 18px 35px;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-info {
+            background: linear-gradient(45px, #4ade80, #22c55e);
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover, .btn-info:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1a202c;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a202c;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .problem-grid,
+            .solution-grid,
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Nutrición Saludable</div>
+            <button class="nav-button" onclick="scrollToSection('cta-section')">
+                Más Información
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Transforma tu <span class="highlight">Alimentación</span> en 21 Días</h1>
+                <p class="hero-subtitle">Aprende métodos científicamente respaldados para una pérdida de peso saludable y sostenible</p>
+                
+                <ul class="benefits-list">
+                    <li>Enfoque basado en evidencia científica</li>
+                    <li>Métodos naturales y sostenibles</li>
+                    <li>Guía paso a paso fácil de seguir</li>
+                    <li>Resultados graduales y saludables</li>
+                </ul>
+                
+                <button class="cta-button" onclick="scrollToSection('cta-section')">
+                    Conocer Más
+                </button>
+            </div>
+            
+            <div class="hero-image">
+                <div class="ebook-cover">
+                    <div style="margin-bottom: 20px;">📖</div>
+                    <div>GUÍA</div>
+                    <div>NUTRICIONAL</div>
+                    <div style="font-size: 1rem; margin-top: 20px;">21 Días de Transformación</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="section-content">
+            <h2 class="section-title">¿Te sientes identificado con esto? 🤔</h2>
+            <p class="section-subtitle">Si buscas adelgazar de manera saludable y científicamente respaldada, has llegado al lugar correcto</p>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Dificultades con el apetito</h3>
+                    <p>Experimentas sensación de hambre constante que dificulta mantener un plan alimentario equilibrado y sostenible a largo plazo.</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Efecto rebote recurrente</h3>
+                    <p>Has notado que después de perder peso, tiendes a recuperarlo gradualmente, lo que genera frustración y desmotivación.</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Planes alimentarios complejos</h3>
+                    <p>Contar calorías y seguir dietas muy restrictivas resulta demasiado complicado para mantener en tu rutina diaria.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section">
+        <div class="section-content">
+            <h2 class="section-title">La metodología que estabas esperando 🔥</h2>
+            
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-number">1</div>
+                    <h3>Alimentación Intuitiva</h3>
+                    <p>Aprende a escuchar las señales naturales de tu cuerpo y desarrolla una relación saludable con la comida, sin restricciones extremas.</p>
+                    <p class="study-reference">Respaldado por: Estudios en Nutrición Comportamental, 2023.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-number">2</div>
+                    <h3>Optimización Metabólica</h3>
+                    <p>Mejora tu metabolismo de forma natural mediante técnicas respaldadas por la ciencia, adaptándose a tu estilo de vida actual.</p>
+                    <p class="study-reference">Referencia: Investigación en Metabolismo Humano, 2023.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-number">3</div>
+                    <h3>Nutrición Funcional</h3>
+                    <p>Recetas y alimentos que no solo son deliciosos, sino que también optimizan tu metabolismo de manera natural y sostenible.</p>
+                    <p class="study-reference">Basado en: Estudios de Nutrición Clínica, 2023.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section">
+        <div class="section-content">
+            <h2 class="section-title">Síguenos en Redes Sociales</h2>
+            <p class="section-subtitle">Únete a nuestra comunidad y accede a contenido exclusivo sobre nutrición y bienestar</p>
+            
+            <div class="social-grid">
+                <div class="social-card">
+                    <span class="social-icon">📸</span>
+                    <h3>Instagram</h3>
+                    <p>Recetas diarias, tips nutricionales y motivación constante. Comparte tu progreso con nuestra comunidad de más de 50K seguidores comprometidos con una vida saludable.</p>
+                    <a href="https://www.instagram.com/product_saludable" class="social-button">@product_saludable</a>
+                </div>
+                
+                <div class="social-card">
+                    <span class="social-icon">🎥</span>
+                    <h3>YouTube</h3>
+                    <p>Videos detallados con explicaciones científicas, tutoriales de cocina saludable y testimonios reales. Más de 100 videos educativos completamente gratuitos.</p>
+                    <a href="https://www.youtube.com/@product_saludablecom" class="social-button">Canal product_saludable</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="section-content">
+            <h2 class="section-title">Contenido adicional incluido:</h2>
+            
+            <div class="bonus-list">
+                <h3>Material complementario gratuito:</h3>
+                <div class="bonus-item">
+                    <span>Lista de compras inteligente: Organiza tus compras de manera eficiente</span>
+                </div>
+                <div class="bonus-item">
+                    <span>Guía de planificación semanal: Organiza tus comidas sin complicaciones</span>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section">
+        <div class="section-content">
+            <h2 class="section-title">Experiencias de nuestros lectores:</h2>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Logré reducir 5.6 kg en 3 meses siguiendo los principios de alimentación intuitiva. Lo mejor es que aprendí a crear hábitos sostenibles sin restricciones extremas."</p>
+                <p class="testimonial-author">- Laura, 38 años</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee-section">
+        <div class="section-content">
+            <div class="guarantee-badge">✓</div>
+            <h2 class="section-title">Compromiso con la calidad</h2>
+            <p class="guarantee-text">
+                Estamos comprometidos con ofrecerte contenido de valor basado en evidencia científica. 
+                Si no encuentras útil la información, ofrecemos garantía de satisfacción de 7 días. 
+                Tu bienestar es nuestra prioridad.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta-section">
+        <div class="cta-content">
+            <h2>¡Comienza tu transformación saludable hoy!</h2>
+            <p>Accede a información valiosa respaldada por la ciencia nutricional</p>
+            
+            <div class="cta-buttons">
+                <a href="https://go.hotmart.com/K100808315J?ap=af04" class="btn-primary">Curso Digital</a>
+                <a href="https://pay.hotmart.com/Q100638994H" class="btn-secondary">Descargar Ebook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Términos de Uso</a>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Contacto</a>
+                <a href="#">Sobre Nosotros</a>
+            </div>
+            <p>&copy; 2024 Nutrición Saludable. Todos los derechos reservados.</p>
+            <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">
+                La información proporcionada es únicamente educativa. Consulta con un profesional de la salud antes de realizar cambios significativos en tu alimentación.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Animación suave al hacer scroll
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.problem-card, .solution-card, .social-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Inicializar elementos para animación
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.problem-card, .solution-card, .social-card');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'all 0.6s ease';
+            });
+        });
+
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
